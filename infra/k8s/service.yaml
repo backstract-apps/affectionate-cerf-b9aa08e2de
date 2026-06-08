@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: affectionate-cerf-b9aa08e2de-srv
+  namespace: apps-release
+spec:
+  selector:
+    app: affectionate-cerf-b9aa08e2de
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

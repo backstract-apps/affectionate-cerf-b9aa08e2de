@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: affectionate-cerf-b9aa08e2de-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-west-2-backstractelb-f408e1-coll-5b1099bb3d8c4bf6b6f2e1412a9da690/ # e.g. /infallible-naveen-... affectionate-cerf-b9aa08e2de/
+  scaleTargetRef:
+    name: affectionate-cerf-b9aa08e2de-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: affectionate-cerf-b9aa08e2de-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
